@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f7fa">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>INSIGHT OS</title>
@@ -38,14 +38,13 @@ body{
   margin:0;
   background:var(--bg);
   color:var(--text);
-  font:16px -apple-system,BlinkMacSystemFont,
-  "Segoe UI",sans-serif;
+  font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   line-height:1.55;
 }
 main{
   max-width:600px;
   margin:auto;
-  padding:24px 16px 64px;
+  padding:24px 16px calc(64px + env(safe-area-inset-bottom));
 }
 header{
   display:flex;
@@ -60,8 +59,14 @@ h1{
   margin:0;
   line-height:1.2;
 }
-h2{font-size:20px;margin:0 0 12px}
-h3{font-size:17px;margin:0}
+h2{
+  font-size:20px;
+  margin:0 0 12px;
+}
+h3{
+  font-size:17px;
+  margin:0;
+}
 p{margin:0}
 .subtitle{
   font-size:13px;
@@ -184,7 +189,9 @@ textarea::placeholder,input::placeholder{
   width:100%;
   margin-top:9px;
 }
-details{margin-top:12px}
+details{
+  margin-top:12px;
+}
 summary{
   list-style:none;
   display:flex;
@@ -315,7 +322,10 @@ details[open]>summary::after{
   flex:1;
 }
 .danger{color:var(--danger)}
-a{color:var(--accent);overflow-wrap:anywhere}
+a{
+  color:var(--accent);
+  overflow-wrap:anywhere;
+}
 .empty{
   text-align:center;
   padding:25px 8px;
@@ -351,11 +361,117 @@ footer{
   color:var(--muted);
 }
 [hidden]{display:none!important}
+
+@media(max-width:430px){
+  main{
+    padding:18px 14px calc(44px + env(safe-area-inset-bottom));
+  }
+  header{
+    margin-bottom:16px;
+    gap:6px;
+  }
+  h1{
+    font-size:27px;
+  }
+  h2{
+    font-size:18px;
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:12px;
+    margin-top:4px;
+  }
+  .version{
+    margin-top:4px;
+  }
+  .pill{
+    min-height:32px;
+    padding:5px 10px;
+    font-size:12px;
+  }
+  .stats{
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .stat{
+    padding:11px 4px;
+  }
+  .number{
+    font-size:24px;
+  }
+  .stat-label{
+    margin-top:4px;
+  }
+  .card{
+    padding:14px;
+    margin-bottom:14px;
+  }
+  .hint{
+    font-size:12px;
+    margin:-2px 0 12px;
+  }
+  label{
+    margin:10px 0 5px;
+  }
+  input,textarea,select{
+    min-height:42px;
+    padding:11px;
+  }
+  textarea{
+    min-height:92px;
+  }
+  .primary{
+    margin-top:14px;
+  }
+  summary{
+    min-height:42px;
+    padding:11px;
+  }
+  footer{
+    margin-top:20px;
+  }
+}
+
+@media(max-width:430px) and (max-height:950px){
+  main{
+    padding-top:16px;
+    padding-bottom:calc(36px + env(safe-area-inset-bottom));
+  }
+  h1{
+    font-size:26px;
+  }
+  .stats{
+    gap:7px;
+    margin-bottom:12px;
+  }
+  .stat{
+    padding:10px 4px;
+  }
+  .number{
+    font-size:23px;
+  }
+  .card{
+    padding:13px;
+  }
+  textarea{
+    min-height:84px;
+  }
+}
+
 @media(max-width:370px){
-  h1{font-size:25px}
-  main{padding-left:12px;padding-right:12px}
-  .pill{padding:6px 8px}
-  .card{padding:13px}
+  h1{
+    font-size:25px;
+  }
+  main{
+    padding-left:12px;
+    padding-right:12px;
+  }
+  .pill{
+    padding:6px 8px;
+  }
+  .card{
+    padding:13px;
+  }
 }
 </style>
 </head>
@@ -389,83 +505,44 @@ footer{
 </section>
 
 <section class="card" id="recordCard">
-  <h2 id="formHeading" data-t="today">
-    今日は何を学んだ？
-  </h2>
-  <p class="hint" data-t="encourage">
-    覚えておきたいことを記録しよう。
-  </p>
+  <h2 id="formHeading" data-t="today">今日は何を学んだ？</h2>
+  <p class="hint" data-t="encourage">覚えておきたいことを記録しよう。</p>
 
   <form id="recordForm">
     <label for="date" data-t="date">日付</label>
     <input id="date" type="date" required>
 
     <label for="title" data-t="topic">何について？</label>
-    <input id="title" type="text"
-      maxlength="200"
-      data-p="topicPlaceholder"
-      placeholder="例：メンタルモデル"
-      required>
+    <input id="title" type="text" maxlength="200" data-p="topicPlaceholder" placeholder="例：メンタルモデル" required>
 
     <label for="learning" data-t="learning">学んだこと</label>
-    <textarea id="learning"
-      data-p="learningPlaceholder"
-      placeholder="知らなかったこと、面白かったこと、心に残ったこと。"
-      required></textarea>
+    <textarea id="learning" data-p="learningPlaceholder" placeholder="知らなかったこと、面白かったこと、心に残ったこと。" required></textarea>
 
-    <button class="primary" type="submit"
-      id="saveBtn" data-t="save">
-      保存する
-    </button>
+    <button class="primary" type="submit" id="saveBtn" data-t="save">保存する</button>
 
-    <button class="secondary" type="button"
-      id="cancelBtn" data-t="cancel" hidden>
-      編集をキャンセル
-    </button>
+    <button class="secondary" type="button" id="cancelBtn" data-t="cancel" hidden>編集をキャンセル</button>
 
     <details id="extraDetails">
       <summary data-t="more">もっと詳しく記録する</summary>
 
-      <label for="category" data-t="category">
-        カテゴリー
-      </label>
-      <input id="category" list="categories"
-        maxlength="100"
-        data-p="categoryPlaceholder"
-        placeholder="例：読書、AI、心理学">
+      <label for="category" data-t="category">カテゴリー</label>
+      <input id="category" list="categories" maxlength="100" data-p="categoryPlaceholder" placeholder="例：読書、AI、心理学">
       <datalist id="categories"></datalist>
 
       <label for="source" data-t="source">どこで知った？</label>
-      <input id="source"
-        maxlength="300"
-        data-p="sourcePlaceholder"
-        placeholder="本、記事、SNS、会話など">
+      <input id="source" maxlength="300" data-p="sourcePlaceholder" placeholder="本、記事、SNS、会話など">
 
       <label for="url" data-t="url">URL</label>
-      <input id="url" type="url"
-        inputmode="url"
-        placeholder="https://">
+      <input id="url" type="url" inputmode="url" placeholder="https://">
 
-      <label for="reflection" data-t="reflection">
-        なぜ心に残った？
-      </label>
-      <textarea id="reflection"
-        data-p="reflectionPlaceholder"
-        placeholder="自分の考えや感じたこと"></textarea>
+      <label for="reflection" data-t="reflection">なぜ心に残った？</label>
+      <textarea id="reflection" data-p="reflectionPlaceholder" placeholder="自分の考えや感じたこと"></textarea>
 
-      <label for="connection" data-t="connection">
-        以前の学びとどうつながる？
-      </label>
-      <textarea id="connection"
-        data-p="connectionPlaceholder"
-        placeholder="関連する知識や経験"></textarea>
+      <label for="connection" data-t="connection">以前の学びとどうつながる？</label>
+      <textarea id="connection" data-p="connectionPlaceholder" placeholder="関連する知識や経験"></textarea>
 
-      <label for="action" data-t="action">
-        どう活かせる？
-      </label>
-      <textarea id="action"
-        data-p="actionPlaceholder"
-        placeholder="次に実践すること"></textarea>
+      <label for="action" data-t="action">どう活かせる？</label>
+      <textarea id="action" data-p="actionPlaceholder" placeholder="次に実践すること"></textarea>
     </details>
   </form>
 </section>
@@ -473,15 +550,11 @@ footer{
 <section class="card">
   <h2 data-t="library">学びのライブラリー</h2>
 
-  <input id="search" type="search"
-    data-p="searchPlaceholder"
-    placeholder="過去の学びを探す">
+  <input id="search" type="search" data-p="searchPlaceholder" placeholder="過去の学びを探す">
 
   <div class="filters">
-    <select id="categoryFilter"
-      aria-label="Category"></select>
-    <select id="statusFilter"
-      aria-label="Status"></select>
+    <select id="categoryFilter" aria-label="Category"></select>
+    <select id="statusFilter" aria-label="Status"></select>
   </div>
 
   <p class="count" id="resultCount"></p>
@@ -490,27 +563,18 @@ footer{
 
 <section class="card">
   <h2 data-t="settings">設定</h2>
-  <p class="hint" data-t="localNotice">
-    データはこの端末に保存されます。
-    定期的にバックアップしてください。
-  </p>
+  <p class="hint" data-t="localNotice">データはこの端末に保存されます。定期的にバックアップしてください。</p>
   <div class="settings-buttons">
-    <button id="exportBtn" data-t="export">
-      バックアップ
-    </button>
-    <button id="importBtn" data-t="import">
-      復元
-    </button>
+    <button id="exportBtn" data-t="export">バックアップ</button>
+    <button id="importBtn" data-t="import">復元</button>
   </div>
-  <input id="fileInput" type="file"
-    accept=".json,application/json" hidden>
+  <input id="fileInput" type="file" accept=".json,application/json" hidden>
 </section>
 
 <footer>Build. Learn. Repeat.</footer>
 </main>
 
-<div id="notice" class="notice"
-  role="status" aria-live="polite" hidden></div>
+<div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 
 <script>
 "use strict";
@@ -656,17 +720,15 @@ const stringFields = [
 function validDate(value){
   if(typeof value!=="string") return false;
   if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
-  const d=new Date(value+"T12:00:00");
-  return !Number.isNaN(d.getTime()) &&
-    localDate(d)===value;
+  const d = new Date(value + "T12:00:00");
+  return !Number.isNaN(d.getTime()) && localDate(d) === value;
 }
 
 function safeUrl(value){
   if(!value) return "";
   try{
-    const u=new URL(value);
-    return ["http:","https:"].includes(u.protocol)
-      ? u.href : "";
+    const u = new URL(value);
+    return ["http:","https:"].includes(u.protocol) ? u.href : "";
   }catch{
     return "";
   }
@@ -679,12 +741,11 @@ function validState(value){
   if(!["light","dark"].includes(value.theme)) return false;
   if(!Array.isArray(value.items)) return false;
 
-  const ids=new Set();
+  const ids = new Set();
 
   return value.items.every(item=>{
     if(!item || typeof item!=="object") return false;
-    if(!stringFields.every(k=>typeof item[k]==="string"))
-      return false;
+    if(!stringFields.every(k=>typeof item[k]==="string")) return false;
     if(!item.id || ids.has(item.id)) return false;
     ids.add(item.id);
     return validDate(item.date) &&
@@ -698,37 +759,37 @@ function validState(value){
   });
 }
 
-let state=fresh();
-let storageBlocked=false;
-let editingId=null;
+let state = fresh();
+let storageBlocked = false;
+let editingId = null;
 let noticeTimer;
 
 try{
-  const raw=localStorage.getItem(KEY);
+  const raw = localStorage.getItem(KEY);
   if(raw!==null){
-    const parsed=JSON.parse(raw);
+    const parsed = JSON.parse(raw);
     if(!validState(parsed)) throw new Error("Invalid data");
-    state=parsed;
+    state = parsed;
   }
 }catch{
-  storageBlocked=true;
+  storageBlocked = true;
 }
 
-const t=key=>words[state.lang][key] ?? key;
+const t = key => words[state.lang][key] ?? key;
 
 function localDate(date=new Date()){
-  const y=date.getFullYear();
-  const m=String(date.getMonth()+1).padStart(2,"0");
-  const d=String(date.getDate()).padStart(2,"0");
+  const y = date.getFullYear();
+  const m = String(date.getMonth()+1).padStart(2,"0");
+  const d = String(date.getDate()).padStart(2,"0");
   return `${y}-${m}-${d}`;
 }
 
 function notify(message){
   clearTimeout(noticeTimer);
-  $("notice").textContent=message;
-  $("notice").hidden=false;
-  noticeTimer=setTimeout(()=>{
-    $("notice").hidden=true;
+  $("notice").textContent = message;
+  $("notice").hidden = false;
+  noticeTimer = setTimeout(()=>{
+    $("notice").hidden = true;
   },2800);
 }
 
@@ -738,8 +799,8 @@ function commit(next){
     return false;
   }
   try{
-    localStorage.setItem(KEY,JSON.stringify(next));
-    state=next;
+    localStorage.setItem(KEY, JSON.stringify(next));
+    state = next;
     return true;
   }catch{
     notify(t("storageError"));
@@ -751,58 +812,55 @@ function normalize(text){
   return String(text)
     .normalize("NFKC")
     .toLocaleLowerCase()
-    .replace(/[\u30a1-\u30f6]/g,
-      c=>String.fromCharCode(c.charCodeAt(0)-96));
+    .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0)-96));
 }
 
 function makeId(){
-  if(globalThis.crypto &&
-     typeof crypto.randomUUID==="function"){
+  if(globalThis.crypto && typeof crypto.randomUUID==="function"){
     return crypto.randomUUID();
   }
-  return Date.now().toString(36)+"-"+
-    Math.random().toString(36).slice(2);
+  return Date.now().toString(36) + "-" + Math.random().toString(36).slice(2);
 }
 
-function element(tag,cls,text){
-  const el=document.createElement(tag);
-  if(cls) el.className=cls;
-  if(text!==undefined) el.textContent=text;
+function element(tag, cls, text){
+  const el = document.createElement(tag);
+  if(cls) el.className = cls;
+  if(text!==undefined) el.textContent = text;
   return el;
 }
 
-function button(text,handler,cls=""){
-  const b=element("button",cls,text);
-  b.type="button";
-  b.addEventListener("click",handler);
+function button(text, handler, cls=""){
+  const b = element("button", cls, text);
+  b.type = "button";
+  b.addEventListener("click", handler);
   return b;
 }
 
 function option(value,label){
-  const el=document.createElement("option");
-  el.value=value;
-  el.textContent=label;
+  const el = document.createElement("option");
+  el.value = value;
+  el.textContent = label;
   return el;
 }
 
 function formatDate(value){
-  const d=new Date(value+"T12:00:00");
+  const d = new Date(value + "T12:00:00");
   return new Intl.DateTimeFormat(
-    state.lang==="ja"?"ja-JP":"en-US",
-    {year:"numeric",month:"short",day:"numeric"}
+    state.lang==="ja" ? "ja-JP" : "en-US",
+    {year:"numeric", month:"short", day:"numeric"}
   ).format(d);
 }
 
 function streak(){
-  const dates=new Set(state.items.map(i=>i.date));
-  const date=new Date();
+  const dates = new Set(state.items.map(i=>i.date));
+  const date = new Date();
   date.setHours(12,0,0,0);
 
   if(!dates.has(localDate(date))){
     date.setDate(date.getDate()-1);
   }
 
-  let count=0;
+  let count = 0;
 
   while(dates.has(localDate(date))){
     count++;
@@ -813,77 +871,68 @@ function streak(){
 }
 
 function renderLanguage(){
-  document.documentElement.lang=state.lang;
-  document.documentElement.dataset.theme=state.theme;
+  document.documentElement.lang = state.lang;
+  document.documentElement.dataset.theme = state.theme;
 
-  document.querySelector(
-    'meta[name="theme-color"]'
-  ).content=state.theme==="dark"?"#0c1421":"#f5f7fa";
+  document.querySelector('meta[name="theme-color"]').content =
+    state.theme==="dark" ? "#0c1421" : "#f5f7fa";
 
   document.querySelectorAll("[data-t]").forEach(el=>{
-    el.textContent=t(el.dataset.t);
+    el.textContent = t(el.dataset.t);
   });
 
   document.querySelectorAll("[data-p]").forEach(el=>{
-    el.placeholder=t(el.dataset.p);
+    el.placeholder = t(el.dataset.p);
   });
 
-  $("langBtn").textContent=state.lang==="ja"?"EN":"JP";
+  $("langBtn").textContent = state.lang==="ja" ? "EN" : "JP";
 
-  $("themeBtn").textContent=state.lang==="ja"
-    ? state.theme==="light"?"ダーク":"ライト"
-    : state.theme==="light"?"Dark":"Light";
+  $("themeBtn").textContent = state.lang==="ja"
+    ? state.theme==="light" ? "ダーク" : "ライト"
+    : state.theme==="light" ? "Dark" : "Light";
 
-  $("formHeading").textContent=
-    t(editingId?"editing":"today");
+  $("formHeading").textContent = t(editingId ? "editing" : "today");
+  $("saveBtn").textContent = t(editingId ? "update" : "save");
 
-  $("saveBtn").textContent=
-    t(editingId?"update":"save");
-
-  $("saveBtn").disabled=storageBlocked;
-  $("importBtn").disabled=storageBlocked;
+  $("saveBtn").disabled = storageBlocked;
+  $("importBtn").disabled = storageBlocked;
 }
 
 function renderStats(){
-  $("totalCount").textContent=state.items.length;
-  $("appliedCount").textContent=
-    state.items.filter(i=>i.applied).length;
-  $("streakCount").textContent=streak();
+  $("totalCount").textContent = state.items.length;
+  $("appliedCount").textContent = state.items.filter(i=>i.applied).length;
+  $("streakCount").textContent = streak();
 }
 
 function renderFilters(){
-  const previousCategory=$("categoryFilter").value;
-  const previousStatus=$("statusFilter").value;
+  const previousCategory = $("categoryFilter").value;
+  const previousStatus = $("statusFilter").value;
 
-  const categories=[...new Set(
+  const categories = [...new Set(
     state.items.map(i=>i.category).filter(Boolean)
   )].sort((a,b)=>a.localeCompare(b,state.lang));
 
-  $("categories").replaceChildren(
-    ...categories.map(c=>option(c,c))
-  );
+  $("categories").replaceChildren(...categories.map(c=>option(c,c)));
 
   $("categoryFilter").replaceChildren(
-    option("all",t("allCategories")),
-    option("uncategorized",t("uncategorized")),
+    option("all", t("allCategories")),
+    option("uncategorized", t("uncategorized")),
     ...categories.map(c=>option("cat:"+c,c))
   );
 
   $("statusFilter").replaceChildren(
-    option("all",t("all")),
-    option("pending",t("pending")),
-    option("applied",t("applied")),
-    option("favorites",t("favorites"))
+    option("all", t("all")),
+    option("pending", t("pending")),
+    option("applied", t("applied")),
+    option("favorites", t("favorites"))
   );
 
-  if([...$("categoryFilter").options]
-    .some(o=>o.value===previousCategory)){
-    $("categoryFilter").value=previousCategory;
+  if([...$("categoryFilter").options].some(o=>o.value===previousCategory)){
+    $("categoryFilter").value = previousCategory;
   }
 
-  if([...$("statusFilter").options]
-    .some(o=>o.value===previousStatus)){
-    $("statusFilter").value=previousStatus;
+  if([...$("statusFilter").options].some(o=>o.value===previousStatus)){
+    $("statusFilter").value = previousStatus;
   }
 }
 
@@ -892,60 +941,57 @@ function field(parent,key,value,isUrl=false){
 
   parent.append(element("p","field-title",t(key)));
 
-  const content=element("div","field-value");
+  const content = element("div","field-value");
 
   if(isUrl && safeUrl(value)){
-    const link=element("a","",value);
-    link.href=safeUrl(value);
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+    const link = element("a","",value);
+    link.href = safeUrl(value);
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     content.append(link);
   }else{
-    content.textContent=value;
+    content.textContent = value;
   }
 
   parent.append(content);
 }
 
 function renderEntry(item){
-  const article=element("article","entry");
-  const top=element("div","entry-top");
-  const heading=element("div");
+  const article = element("article","entry");
+  const top = element("div","entry-top");
+  const heading = element("div");
 
   heading.append(
-    element("div","meta",formatDate(item.date)+
-      " · "+(item.category||t("uncategorized"))),
+    element("div","meta", formatDate(item.date) + " · " + (item.category || t("uncategorized"))),
     element("h3","entry-title",item.title)
   );
 
-  const star=button(
-    item.favorite?"★":"☆",
+  const star = button(
+    item.favorite ? "★" : "☆",
     ()=>toggleItem(item.id,"favorite"),
-    "star"+(item.favorite?" active":"")
+    "star" + (item.favorite ? " active" : "")
   );
 
-  star.setAttribute("aria-label",t("favorites"));
-  star.setAttribute("aria-pressed",String(item.favorite));
+  star.setAttribute("aria-label", t("favorites"));
+  star.setAttribute("aria-pressed", String(item.favorite));
 
   top.append(heading,star);
   article.append(top);
 
-  const preview=element("div","preview",item.learning);
+  const preview = element("div","preview",item.learning);
   article.append(preview);
 
-  const badges=element("div","badges");
-  badges.append(element(
-    "span",
-    "tag"+(item.applied?" done":""),
-    t(item.applied?"applied":"pending")
-  ));
+  const badges = element("div","badges");
+  badges.append(
+    element("span","tag" + (item.applied ? " done" : ""), t(item.applied ? "applied" : "pending"))
+  );
   article.append(badges);
 
-  const details=element("details");
+  const details = element("details");
   details.append(element("summary","",t("detail")));
 
   details.addEventListener("toggle",()=>{
-    preview.hidden=details.open;
+    preview.hidden = details.open;
   });
 
   field(details,"learning",item.learning);
@@ -955,15 +1001,12 @@ function renderEntry(item){
   field(details,"connection",item.connection);
   field(details,"action",item.action);
 
-  const actions=element("div","entry-actions");
+  const actions = element("div","entry-actions");
 
   actions.append(
-    button(
-      t(item.applied?"markPending":"markApplied"),
-      ()=>toggleItem(item.id,"applied")
-    ),
-    button(t("edit"),()=>editItem(item.id)),
-    button(t("remove"),()=>deleteItem(item.id),"danger")
+    button(t(item.applied ? "markPending" : "markApplied"), ()=>toggleItem(item.id,"applied")),
+    button(t("edit"), ()=>editItem(item.id)),
+    button(t("remove"), ()=>deleteItem(item.id), "danger")
   );
 
   details.append(actions);
@@ -973,23 +1016,18 @@ function renderEntry(item){
 }
 
 function renderEntries(){
-  const query=normalize($("search").value.trim());
-  const category=$("categoryFilter").value;
-  const status=$("statusFilter").value;
+  const query = normalize($("search").value.trim());
+  const category = $("categoryFilter").value;
+  const status = $("statusFilter").value;
 
-  const items=state.items.filter(item=>{
-    if(category==="uncategorized" && item.category)
-      return false;
-
-    if(category.startsWith("cat:") &&
-       item.category!==category.slice(4))
-      return false;
-
+  const items = state.items.filter(item=>{
+    if(category==="uncategorized" && item.category) return false;
+    if(category.startsWith("cat:") && item.category!==category.slice(4)) return false;
     if(status==="applied" && !item.applied) return false;
     if(status==="pending" && item.applied) return false;
     if(status==="favorites" && !item.favorite) return false;
 
-    const searchable=normalize([
+    const searchable = normalize([
       item.date,item.title,item.learning,item.category,
       item.source,item.url,item.reflection,
       item.connection,item.action
@@ -997,23 +1035,20 @@ function renderEntries(){
 
     return query.split(/\s+/).every(q=>searchable.includes(q));
   }).sort((a,b)=>
-    b.date.localeCompare(a.date) ||
-    b.createdAt-a.createdAt
+    b.date.localeCompare(a.date) || b.createdAt - a.createdAt
   );
 
-  $("resultCount").textContent=t("count")(items.length);
-
+  $("resultCount").textContent = t("count")(items.length);
   $("entries").replaceChildren();
 
   if(!items.length){
-    $("entries").append(element(
-      "div","empty",
-      t(state.items.length?"noResults":"empty")
-    ));
+    $("entries").append(
+      element("div","empty", t(state.items.length ? "noResults" : "empty"))
+    );
     return;
   }
 
-  const fragment=document.createDocumentFragment();
+  const fragment = document.createDocumentFragment();
   items.forEach(item=>fragment.append(renderEntry(item)));
   $("entries").append(fragment);
 }
@@ -1026,15 +1061,15 @@ function render(){
 }
 
 function clearForm(){
-  editingId=null;
+  editingId = null;
   $("recordForm").reset();
-  $("date").value=localDate();
-  $("extraDetails").open=false;
-  $("cancelBtn").hidden=true;
+  $("date").value = localDate();
+  $("extraDetails").open = false;
+  $("cancelBtn").hidden = true;
   renderLanguage();
 }
 
-const formFields=[
+const formFields = [
   "date","title","learning","category",
   "source","url","reflection","connection","action"
 ];
@@ -1048,12 +1083,9 @@ function hasDraft(){
 $("recordForm").addEventListener("submit",event=>{
   event.preventDefault();
 
-  const values=Object.fromEntries(
-    formFields.map(k=>[k,$(k).value.trim()])
-  );
+  const values = Object.fromEntries(formFields.map(k=>[k,$(k).value.trim()]));
 
-  if(!values.title || !values.learning ||
-     !validDate(values.date)){
+  if(!values.title || !values.learning || !validDate(values.date)){
     notify(t("invalidFields"));
     return;
   }
@@ -1063,55 +1095,56 @@ $("recordForm").addEventListener("submit",event=>{
     return;
   }
 
-  const old=state.items.find(i=>i.id===editingId);
-  const now=Date.now();
+  const old = state.items.find(i=>i.id===editingId);
+  const now = Date.now();
 
-  const item={
+  const item = {
     ...values,
-    id:old?old.id:makeId(),
-    favorite:old?old.favorite:false,
-    applied:old?old.applied:false,
-    createdAt:old?old.createdAt:now,
+    id:old ? old.id : makeId(),
+    favorite:old ? old.favorite : false,
+    applied:old ? old.applied : false,
+    createdAt:old ? old.createdAt : now,
     updatedAt:now
   };
 
-  const items=old
-    ? state.items.map(i=>i.id===old.id?item:i)
+  const items = old
+    ? state.items.map(i=>i.id===old.id ? item : i)
     : [...state.items,item];
 
   if(!commit({...state,items})) return;
 
   clearForm();
   render();
-  notify(t(old?"updated":"saved"));
+  notify(t(old ? "updated" : "saved"));
 });
 
 function editItem(id){
-  if(hasDraft() && editingId!==id &&
-    !confirm(t("discardConfirm"))) return;
+  if(hasDraft() && editingId!==id && !confirm(t("discardConfirm"))) return;
 
-  const item=state.items.find(i=>i.id===id);
+  const item = state.items.find(i=>i.id===id);
   if(!item) return;
 
-  editingId=id;
+  editingId = id;
 
-  formFields.forEach(k=>$(k).value=item[k]||"");
+  formFields.forEach(k=>{
+    $(k).value = item[k] || "";
+  });
 
-  $("extraDetails").open=[
-    "category","source","url","reflection",
-    "connection","action"
+  $("extraDetails").open = [
+    "category","source","url","reflection","connection","action"
   ].some(k=>!!item[k]);
 
-  $("cancelBtn").hidden=false;
+  $("cancelBtn").hidden = false;
   renderLanguage();
 
   $("recordCard").scrollIntoView({
-    behavior:"smooth",block:"start"
+    behavior:"smooth",
+    block:"start"
   });
 }
 
 function toggleItem(id,key){
-  const items=state.items.map(item=>
+  const items = state.items.map(item=>
     item.id===id
       ? {...item,[key]:!item[key],updatedAt:Date.now()}
       : item
@@ -1122,7 +1155,7 @@ function toggleItem(id,key){
 function deleteItem(id){
   if(!confirm(t("deleteConfirm"))) return;
 
-  const items=state.items.filter(i=>i.id!==id);
+  const items = state.items.filter(i=>i.id!==id);
 
   if(commit({...state,items})){
     if(editingId===id) clearForm();
@@ -1136,12 +1169,12 @@ $("cancelBtn").addEventListener("click",()=>{
 });
 
 $("langBtn").addEventListener("click",()=>{
-  const lang=state.lang==="ja"?"en":"ja";
+  const lang = state.lang==="ja" ? "en" : "ja";
   if(commit({...state,lang})) render();
 });
 
 $("themeBtn").addEventListener("click",()=>{
-  const theme=state.theme==="light"?"dark":"light";
+  const theme = state.theme==="light" ? "dark" : "light";
   if(commit({...state,theme})) render();
 });
 
@@ -1155,31 +1188,25 @@ $("exportBtn").addEventListener("click",()=>{
     return;
   }
 
-  const now=new Date();
-
-  const time=[
+  const now = new Date();
+  const time = [
     now.getHours(),
     now.getMinutes(),
     now.getSeconds()
   ].map(v=>String(v).padStart(2,"0")).join("");
 
-  const backup={
+  const backup = {
     ...state,
     app:"INSIGHT OS",
     exportedAt:now.toISOString()
   };
 
-  const blob=new Blob(
-    [JSON.stringify(backup,null,2)],
-    {type:"application/json"}
-  );
+  const blob = new Blob([JSON.stringify(backup,null,2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
 
-  const url=URL.createObjectURL(blob);
-  const link=document.createElement("a");
-
-  link.href=url;
-  link.download=
-    `insight-os-backup-${localDate(now)}-${time}.json`;
+  link.href = url;
+  link.download = `insight-os-backup-${localDate(now)}-${time}.json`;
 
   document.body.append(link);
   link.click();
@@ -1194,18 +1221,17 @@ $("importBtn").addEventListener("click",()=>{
   $("fileInput").click();
 });
 
-$("fileInput").addEventListener("change",async event=>{
-  const file=event.target.files[0];
-  event.target.value="";
+$("fileInput").addEventListener("change", async event=>{
+  const file = event.target.files[0];
+  event.target.value = "";
   if(!file) return;
 
   let backup;
 
   try{
-    backup=JSON.parse(await file.text());
+    backup = JSON.parse(await file.text());
 
-    if(!validState(backup) ||
-      backup.app!=="INSIGHT OS"){
+    if(!validState(backup) || backup.app!=="INSIGHT OS"){
       throw new Error("Invalid backup");
     }
   }catch{
@@ -1214,10 +1240,9 @@ $("fileInput").addEventListener("change",async event=>{
   }
 
   if(!confirm(t("restoreConfirm"))) return;
-
   if(hasDraft() && !confirm(t("discardConfirm"))) return;
 
-  const next={
+  const next = {
     schemaVersion:1,
     lang:backup.lang,
     theme:backup.theme,
