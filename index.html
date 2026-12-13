@@ -361,7 +361,6 @@ footer{
   color:var(--muted);
 }
 [hidden]{display:none!important}
-
 @media(max-width:430px){
   main{
     padding:18px 14px calc(44px + env(safe-area-inset-bottom));
@@ -431,7 +430,6 @@ footer{
     margin-top:20px;
   }
 }
-
 @media(max-width:430px) and (max-height:950px){
   main{
     padding-top:16px;
@@ -457,7 +455,6 @@ footer{
     min-height:84px;
   }
 }
-
 @media(max-width:370px){
   h1{
     font-size:25px;
@@ -481,14 +478,13 @@ footer{
   <div>
     <h1>INSIGHT OS</h1>
     <p class="subtitle">Capture. Connect. Apply.</p>
-    <p class="version">v1.0.1</p>
+    <p class="version">v1.0.2</p>
   </div>
   <div class="controls">
     <button class="pill" id="langBtn">EN</button>
     <button class="pill" id="themeBtn">ダーク</button>
   </div>
 </header>
-
 <section class="stats">
   <div class="stat">
     <div class="number" id="totalCount">0</div>
@@ -503,7 +499,6 @@ footer{
     <div class="stat-label" data-t="streak">連続日数</div>
   </div>
 </section>
-
 <section class="card" id="recordCard">
   <h2 id="formHeading" data-t="today">今日は何を学んだ？</h2>
   <p class="hint" data-t="encourage">覚えておきたいことを記録しよう。</p>
@@ -514,7 +509,6 @@ footer{
 
     <label for="title" data-t="topic">何について？</label>
     <input id="title" type="text" maxlength="200" data-p="topicPlaceholder" placeholder="例：メンタルモデル" required>
-
     <label for="learning" data-t="learning">学んだこと</label>
     <textarea id="learning" data-p="learningPlaceholder" placeholder="知らなかったこと、面白かったこと、心に残ったこと。" required></textarea>
 
@@ -524,7 +518,6 @@ footer{
 
     <details id="extraDetails">
       <summary data-t="more">もっと詳しく記録する</summary>
-
       <label for="category" data-t="category">カテゴリー</label>
       <input id="category" list="categories" maxlength="100" data-p="categoryPlaceholder" placeholder="例：読書、AI、心理学">
       <datalist id="categories"></datalist>
@@ -534,13 +527,11 @@ footer{
 
       <label for="url" data-t="url">URL</label>
       <input id="url" type="url" inputmode="url" placeholder="https://">
-
       <label for="reflection" data-t="reflection">なぜ心に残った？</label>
       <textarea id="reflection" data-p="reflectionPlaceholder" placeholder="自分の考えや感じたこと"></textarea>
 
       <label for="connection" data-t="connection">以前の学びとどうつながる？</label>
       <textarea id="connection" data-p="connectionPlaceholder" placeholder="関連する知識や経験"></textarea>
-
       <label for="action" data-t="action">どう活かせる？</label>
       <textarea id="action" data-p="actionPlaceholder" placeholder="次に実践すること"></textarea>
     </details>
@@ -556,7 +547,6 @@ footer{
     <select id="categoryFilter" aria-label="Category"></select>
     <select id="statusFilter" aria-label="Status"></select>
   </div>
-
   <p class="count" id="resultCount"></p>
   <div id="entries"></div>
 </section>
@@ -573,7 +563,6 @@ footer{
 
 <footer>Build. Learn. Repeat.</footer>
 </main>
-
 <div id="notice" class="notice" role="status" aria-live="polite" hidden></div>
 
 <script>
@@ -581,7 +570,6 @@ footer{
 
 const KEY = "insight_os_v1";
 const $ = id => document.getElementById(id);
-
 const words = {
   ja: {
     insights:"学び",
@@ -704,7 +692,6 @@ const words = {
     count:n=>`${n} ${n===1?"insight":"insights"}`
   }
 };
-
 const fresh = () => ({
   schemaVersion:1,
   lang:"ja",
@@ -723,7 +710,6 @@ function validDate(value){
   const d = new Date(value + "T12:00:00");
   return !Number.isNaN(d.getTime()) && localDate(d) === value;
 }
-
 function safeUrl(value){
   if(!value) return "";
   try{
@@ -742,7 +728,6 @@ function validState(value){
   if(!Array.isArray(value.items)) return false;
 
   const ids = new Set();
-
   return value.items.every(item=>{
     if(!item || typeof item!=="object") return false;
     if(!stringFields.every(k=>typeof item[k]==="string")) return false;
@@ -758,7 +743,6 @@ function validState(value){
       Number.isFinite(item.updatedAt);
   });
 }
-
 let state = fresh();
 let storageBlocked = false;
 let editingId = null;
@@ -776,7 +760,6 @@ try{
 }
 
 const t = key => words[state.lang][key] ?? key;
-
 function localDate(date=new Date()){
   const y = date.getFullYear();
   const m = String(date.getMonth()+1).padStart(2,"0");
@@ -792,7 +775,6 @@ function notify(message){
     $("notice").hidden = true;
   },2800);
 }
-
 function commit(next){
   if(storageBlocked){
     notify(t("loadError"));
@@ -814,7 +796,6 @@ function normalize(text){
     .toLocaleLowerCase()
     .replace(/[\u30a1-\u30f6]/g, c => String.fromCharCode(c.charCodeAt(0)-96));
 }
-
 function makeId(){
   if(globalThis.crypto && typeof crypto.randomUUID==="function"){
     return crypto.randomUUID();
@@ -828,7 +809,6 @@ function element(tag, cls, text){
   if(text!==undefined) el.textContent = text;
   return el;
 }
-
 function button(text, handler, cls=""){
   const b = element("button", cls, text);
   b.type = "button";
@@ -842,7 +822,6 @@ function option(value,label){
   el.textContent = label;
   return el;
 }
-
 function formatDate(value){
   const d = new Date(value + "T12:00:00");
   return new Intl.DateTimeFormat(
@@ -861,7 +840,6 @@ function streak(){
   }
 
   let count = 0;
-
   while(dates.has(localDate(date))){
     count++;
     date.setDate(date.getDate()-1);
@@ -880,7 +858,6 @@ function renderLanguage(){
   document.querySelectorAll("[data-t]").forEach(el=>{
     el.textContent = t(el.dataset.t);
   });
-
   document.querySelectorAll("[data-p]").forEach(el=>{
     el.placeholder = t(el.dataset.p);
   });
@@ -893,7 +870,6 @@ function renderLanguage(){
 
   $("formHeading").textContent = t(editingId ? "editing" : "today");
   $("saveBtn").textContent = t(editingId ? "update" : "save");
-
   $("saveBtn").disabled = storageBlocked;
   $("importBtn").disabled = storageBlocked;
 }
@@ -907,7 +883,6 @@ function renderStats(){
 function renderFilters(){
   const previousCategory = $("categoryFilter").value;
   const previousStatus = $("statusFilter").value;
-
   const categories = [...new Set(
     state.items.map(i=>i.category).filter(Boolean)
   )].sort((a,b)=>a.localeCompare(b,state.lang));
@@ -919,7 +894,6 @@ function renderFilters(){
     option("uncategorized", t("uncategorized")),
     ...categories.map(c=>option("cat:"+c,c))
   );
-
   $("statusFilter").replaceChildren(
     option("all", t("all")),
     option("pending", t("pending")),
@@ -938,7 +912,6 @@ function renderFilters(){
 
 function field(parent,key,value,isUrl=false){
   if(!value) return;
-
   parent.append(element("p","field-title",t(key)));
 
   const content = element("div","field-value");
@@ -955,7 +928,6 @@ function field(parent,key,value,isUrl=false){
 
   parent.append(content);
 }
-
 function renderEntry(item){
   const article = element("article","entry");
   const top = element("div","entry-top");
@@ -971,7 +943,6 @@ function renderEntry(item){
     ()=>toggleItem(item.id,"favorite"),
     "star" + (item.favorite ? " active" : "")
   );
-
   star.setAttribute("aria-label", t("favorites"));
   star.setAttribute("aria-pressed", String(item.favorite));
 
@@ -986,7 +957,6 @@ function renderEntry(item){
     element("span","tag" + (item.applied ? " done" : ""), t(item.applied ? "applied" : "pending"))
   );
   article.append(badges);
-
   const details = element("details");
   details.append(element("summary","",t("detail")));
 
@@ -1002,7 +972,6 @@ function renderEntry(item){
   field(details,"action",item.action);
 
   const actions = element("div","entry-actions");
-
   actions.append(
     button(t(item.applied ? "markPending" : "markApplied"), ()=>toggleItem(item.id,"applied")),
     button(t("edit"), ()=>editItem(item.id)),
@@ -1019,14 +988,12 @@ function renderEntries(){
   const query = normalize($("search").value.trim());
   const category = $("categoryFilter").value;
   const status = $("statusFilter").value;
-
   const items = state.items.filter(item=>{
     if(category==="uncategorized" && item.category) return false;
     if(category.startsWith("cat:") && item.category!==category.slice(4)) return false;
     if(status==="applied" && !item.applied) return false;
     if(status==="pending" && item.applied) return false;
     if(status==="favorites" && !item.favorite) return false;
-
     const searchable = normalize([
       item.date,item.title,item.learning,item.category,
       item.source,item.url,item.reflection,
@@ -1040,7 +1007,6 @@ function renderEntries(){
 
   $("resultCount").textContent = t("count")(items.length);
   $("entries").replaceChildren();
-
   if(!items.length){
     $("entries").append(
       element("div","empty", t(state.items.length ? "noResults" : "empty"))
@@ -1059,7 +1025,6 @@ function render(){
   renderFilters();
   renderEntries();
 }
-
 function clearForm(){
   editingId = null;
   $("recordForm").reset();
@@ -1082,7 +1047,6 @@ function hasDraft(){
 
 $("recordForm").addEventListener("submit",event=>{
   event.preventDefault();
-
   const values = Object.fromEntries(formFields.map(k=>[k,$(k).value.trim()]));
 
   if(!values.title || !values.learning || !validDate(values.date)){
@@ -1097,7 +1061,6 @@ $("recordForm").addEventListener("submit",event=>{
 
   const old = state.items.find(i=>i.id===editingId);
   const now = Date.now();
-
   const item = {
     ...values,
     id:old ? old.id : makeId(),
@@ -1117,7 +1080,6 @@ $("recordForm").addEventListener("submit",event=>{
   render();
   notify(t(old ? "updated" : "saved"));
 });
-
 function editItem(id){
   if(hasDraft() && editingId!==id && !confirm(t("discardConfirm"))) return;
 
@@ -1142,7 +1104,6 @@ function editItem(id){
     block:"start"
   });
 }
-
 function toggleItem(id,key){
   const items = state.items.map(item=>
     item.id===id
@@ -1163,7 +1124,6 @@ function deleteItem(id){
     notify(t("deleted"));
   }
 }
-
 $("cancelBtn").addEventListener("click",()=>{
   if(confirm(t("discardConfirm"))) clearForm();
 });
@@ -1177,7 +1137,6 @@ $("themeBtn").addEventListener("click",()=>{
   const theme = state.theme==="light" ? "dark" : "light";
   if(commit({...state,theme})) render();
 });
-
 $("search").addEventListener("input",renderEntries);
 $("categoryFilter").addEventListener("change",renderEntries);
 $("statusFilter").addEventListener("change",renderEntries);
@@ -1194,7 +1153,6 @@ $("exportBtn").addEventListener("click",()=>{
     now.getMinutes(),
     now.getSeconds()
   ].map(v=>String(v).padStart(2,"0")).join("");
-
   const backup = {
     ...state,
     app:"INSIGHT OS",
@@ -1216,7 +1174,6 @@ $("exportBtn").addEventListener("click",()=>{
 
   notify(t("exported"));
 });
-
 $("importBtn").addEventListener("click",()=>{
   $("fileInput").click();
 });
@@ -1238,7 +1195,6 @@ $("fileInput").addEventListener("change", async event=>{
     notify(t("invalidBackup"));
     return;
   }
-
   if(!confirm(t("restoreConfirm"))) return;
   if(hasDraft() && !confirm(t("discardConfirm"))) return;
 
@@ -1264,7 +1220,6 @@ document.addEventListener("visibilitychange",()=>{
 
 clearForm();
 render();
-
 if(storageBlocked){
   notify(t("loadError"));
 }
