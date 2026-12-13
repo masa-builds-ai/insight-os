@@ -1,0 +1,1248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5f7fa">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>INSIGHT OS</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  color-scheme:light;
+  --bg:#f5f7fa;
+  --card:#ffffff;
+  --input:#f8fafc;
+  --text:#182437;
+  --muted:#718096;
+  --line:#dce3ec;
+  --accent:#315eaa;
+  --soft:#eaf1fc;
+  --danger:#b84141;
+  --green:#27855a;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0c1421;
+  --card:#152031;
+  --input:#101b2b;
+  --text:#eef4ff;
+  --muted:#a9b8cc;
+  --line:#2b3a50;
+  --accent:#87aeff;
+  --soft:#1e3150;
+  --danger:#ff9292;
+  --green:#7bd7a5;
+}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font:16px -apple-system,BlinkMacSystemFont,
+  "Segoe UI",sans-serif;
+  line-height:1.55;
+}
+main{
+  max-width:600px;
+  margin:auto;
+  padding:24px 16px 64px;
+}
+header{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:22px;
+}
+h1{
+  font-size:29px;
+  letter-spacing:1px;
+  margin:0;
+  line-height:1.2;
+}
+h2{font-size:20px;margin:0 0 12px}
+h3{font-size:17px;margin:0}
+p{margin:0}
+.subtitle{
+  font-size:13px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.version{
+  font-size:11px;
+  color:var(--muted);
+  margin-top:5px;
+}
+.controls{
+  display:flex;
+  gap:6px;
+  flex-shrink:0;
+}
+button,input,textarea,select{
+  font:inherit;
+}
+button{
+  cursor:pointer;
+  color:var(--text);
+  background:var(--input);
+  border:1px solid var(--line);
+  border-radius:10px;
+  padding:11px 13px;
+  min-height:44px;
+  touch-action:manipulation;
+}
+button:active{opacity:.75}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+summary:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:2px;
+}
+.pill{
+  min-height:34px;
+  padding:6px 11px;
+  border-radius:999px;
+  font-size:12px;
+  white-space:nowrap;
+}
+.card{
+  padding:16px;
+  margin-bottom:16px;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:15px;
+}
+.stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin-bottom:16px;
+}
+.stat{
+  padding:13px 5px;
+  text-align:center;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:13px;
+}
+.number{
+  font-size:27px;
+  font-weight:750;
+  line-height:1.2;
+}
+.stat-label{
+  color:var(--muted);
+  font-size:11px;
+  margin-top:5px;
+}
+.hint{
+  font-size:13px;
+  color:var(--muted);
+  margin:-5px 0 16px;
+}
+label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  margin:13px 0 6px;
+}
+input,textarea,select{
+  width:100%;
+  min-width:0;
+  min-height:45px;
+  padding:12px;
+  color:var(--text);
+  background:var(--input);
+  border:1px solid var(--line);
+  border-radius:10px;
+  outline:none;
+}
+input[type=date]{
+  display:block;
+  appearance:none;
+  -webkit-appearance:none;
+}
+textarea{
+  min-height:108px;
+  resize:vertical;
+}
+textarea::placeholder,input::placeholder{
+  color:var(--muted);
+  opacity:.85;
+}
+.primary{
+  width:100%;
+  color:#fff;
+  background:#315eaa;
+  border-color:#315eaa;
+  font-weight:650;
+  margin-top:16px;
+}
+.secondary{
+  width:100%;
+  margin-top:9px;
+}
+details{margin-top:12px}
+summary{
+  list-style:none;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--input);
+  cursor:pointer;
+  min-height:44px;
+  font-size:13px;
+}
+summary::-webkit-details-marker{display:none}
+summary::after{
+  content:"";
+  width:9px;
+  height:9px;
+  border-right:2px solid var(--muted);
+  border-bottom:2px solid var(--muted);
+  transform:rotate(45deg);
+  flex-shrink:0;
+  margin:0 5px 4px;
+}
+details[open]>summary::after{
+  transform:rotate(225deg);
+  margin-top:5px;
+}
+.filters{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  margin-top:9px;
+}
+.filters select{
+  font-size:13px;
+  padding:10px;
+}
+.count{
+  font-size:12px;
+  color:var(--muted);
+  margin:13px 0;
+}
+.entry{
+  padding:14px;
+  border:1px solid var(--line);
+  border-radius:12px;
+  margin-top:10px;
+}
+.entry-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:10px;
+}
+.meta{
+  color:var(--muted);
+  font-size:11px;
+  overflow-wrap:anywhere;
+}
+.entry-title{
+  font-size:17px;
+  font-weight:700;
+  margin-top:6px;
+  overflow-wrap:anywhere;
+}
+.star{
+  font-size:25px;
+  line-height:1;
+  min-width:44px;
+  padding:7px;
+  color:var(--muted);
+  background:transparent;
+  border:none;
+}
+.star.active{color:#e5ad38}
+.preview{
+  font-size:14px;
+  margin-top:9px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  overflow:hidden;
+}
+.badges{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  margin-top:10px;
+}
+.tag{
+  display:inline-block;
+  font-size:11px;
+  padding:4px 9px;
+  border-radius:999px;
+  color:var(--muted);
+  background:var(--input);
+  border:1px solid var(--line);
+  overflow-wrap:anywhere;
+  max-width:100%;
+}
+.tag.done{
+  color:var(--green);
+  border-color:var(--green);
+}
+.field-title{
+  font-size:12px;
+  font-weight:650;
+  color:var(--muted);
+  margin:13px 0 5px;
+}
+.field-value{
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.entry-actions{
+  display:flex;
+  gap:7px;
+  flex-wrap:wrap;
+  margin-top:16px;
+}
+.entry-actions button{
+  font-size:12px;
+  flex:1;
+}
+.danger{color:var(--danger)}
+a{color:var(--accent);overflow-wrap:anywhere}
+.empty{
+  text-align:center;
+  padding:25px 8px;
+  color:var(--muted);
+  font-size:14px;
+}
+.settings-buttons{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+}
+.settings-buttons button{
+  font-size:13px;
+}
+.notice{
+  position:fixed;
+  bottom:calc(20px + env(safe-area-inset-bottom));
+  left:50%;
+  transform:translateX(-50%);
+  max-width:calc(100% - 32px);
+  padding:12px 20px;
+  background:var(--text);
+  color:var(--bg);
+  border-radius:12px;
+  font-size:13px;
+  text-align:center;
+  z-index:10;
+}
+footer{
+  margin-top:24px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+[hidden]{display:none!important}
+@media(max-width:370px){
+  h1{font-size:25px}
+  main{padding-left:12px;padding-right:12px}
+  .pill{padding:6px 8px}
+  .card{padding:13px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>INSIGHT OS</h1>
+    <p class="subtitle">Capture. Connect. Apply.</p>
+    <p class="version">v1.0.0</p>
+  </div>
+  <div class="controls">
+    <button class="pill" id="langBtn">EN</button>
+    <button class="pill" id="themeBtn">ダーク</button>
+  </div>
+</header>
+
+<section class="stats">
+  <div class="stat">
+    <div class="number" id="totalCount">0</div>
+    <div class="stat-label" data-t="insights">学び</div>
+  </div>
+  <div class="stat">
+    <div class="number" id="appliedCount">0</div>
+    <div class="stat-label" data-t="applied">実践済み</div>
+  </div>
+  <div class="stat">
+    <div class="number" id="streakCount">0</div>
+    <div class="stat-label" data-t="streak">連続日数</div>
+  </div>
+</section>
+
+<section class="card" id="recordCard">
+  <h2 id="formHeading" data-t="today">
+    今日は何を学んだ？
+  </h2>
+  <p class="hint" data-t="encourage">
+    小さな気づきも、未来の自分の財産になる。
+  </p>
+
+  <form id="recordForm">
+    <label for="date" data-t="date">日付</label>
+    <input id="date" type="date" required>
+
+    <label for="title" data-t="topic">何について？</label>
+    <input id="title" type="text"
+      maxlength="200"
+      data-p="topicPlaceholder"
+      placeholder="例：メンタルモデル"
+      required>
+
+    <label for="learning" data-t="learning">学んだこと</label>
+    <textarea id="learning"
+      data-p="learningPlaceholder"
+      placeholder="知らなかったこと、面白かったこと、心に残ったこと。"
+      required></textarea>
+
+    <button class="primary" type="submit"
+      id="saveBtn" data-t="save">
+      学びを保存する
+    </button>
+
+    <button class="secondary" type="button"
+      id="cancelBtn" data-t="cancel" hidden>
+      編集をキャンセル
+    </button>
+
+    <details id="extraDetails">
+      <summary data-t="more">もっと詳しく記録する</summary>
+
+      <label for="category" data-t="category">
+        カテゴリー
+      </label>
+      <input id="category" list="categories"
+        maxlength="100"
+        data-p="categoryPlaceholder"
+        placeholder="例：読書、AI、心理学">
+      <datalist id="categories"></datalist>
+
+      <label for="source" data-t="source">どこで知った？</label>
+      <input id="source"
+        maxlength="300"
+        data-p="sourcePlaceholder"
+        placeholder="本、記事、SNS、会話など">
+
+      <label for="url" data-t="url">URL</label>
+      <input id="url" type="url"
+        inputmode="url"
+        placeholder="https://">
+
+      <label for="reflection" data-t="reflection">
+        なぜ心に残った？
+      </label>
+      <textarea id="reflection"
+        data-p="reflectionPlaceholder"
+        placeholder="自分の考えや感じたこと"></textarea>
+
+      <label for="connection" data-t="connection">
+        以前の学びとどうつながる？
+      </label>
+      <textarea id="connection"
+        data-p="connectionPlaceholder"
+        placeholder="関連する知識や経験"></textarea>
+
+      <label for="action" data-t="action">
+        どう活かせる？
+      </label>
+      <textarea id="action"
+        data-p="actionPlaceholder"
+        placeholder="次に実践すること"></textarea>
+    </details>
+  </form>
+</section>
+
+<section class="card">
+  <h2 data-t="library">学びのライブラリー</h2>
+
+  <input id="search" type="search"
+    data-p="searchPlaceholder"
+    placeholder="過去の学びを探す">
+
+  <div class="filters">
+    <select id="categoryFilter"
+      aria-label="Category"></select>
+    <select id="statusFilter"
+      aria-label="Status"></select>
+  </div>
+
+  <p class="count" id="resultCount"></p>
+  <div id="entries"></div>
+</section>
+
+<section class="card">
+  <h2 data-t="settings">設定</h2>
+  <p class="hint" data-t="localNotice">
+    データはこの端末に保存されます。
+    定期的にバックアップしてください。
+  </p>
+  <div class="settings-buttons">
+    <button id="exportBtn" data-t="export">
+      バックアップ
+    </button>
+    <button id="importBtn" data-t="import">
+      復元
+    </button>
+  </div>
+  <input id="fileInput" type="file"
+    accept=".json,application/json" hidden>
+</section>
+
+<footer>Build. Learn. Repeat.</footer>
+</main>
+
+<div id="notice" class="notice"
+  role="status" aria-live="polite" hidden></div>
+
+<script>
+"use strict";
+
+const KEY = "insight_os_v1";
+const $ = id => document.getElementById(id);
+
+const words = {
+  ja: {
+    insights:"学び",
+    applied:"実践済み",
+    streak:"連続日数",
+    today:"今日は何を学んだ？",
+    encourage:"小さな気づきも、未来の自分の財産になる。",
+    date:"日付",
+    topic:"何について？",
+    topicPlaceholder:"例：メンタルモデル",
+    learning:"学んだこと",
+    learningPlaceholder:"知らなかったこと、面白かったこと、心に残ったこと。",
+    save:"学びを保存する",
+    update:"変更を保存する",
+    cancel:"編集をキャンセル",
+    editing:"学びを編集",
+    more:"もっと詳しく記録する",
+    category:"カテゴリー",
+    categoryPlaceholder:"例：読書、AI、心理学",
+    source:"どこで知った？",
+    sourcePlaceholder:"本、記事、SNS、会話など",
+    url:"URL",
+    reflection:"なぜ心に残った？",
+    reflectionPlaceholder:"自分の考えや感じたこと",
+    connection:"以前の学びとどうつながる？",
+    connectionPlaceholder:"関連する知識や経験",
+    action:"どう活かせる？",
+    actionPlaceholder:"次に実践すること",
+    library:"学びのライブラリー",
+    searchPlaceholder:"過去の学びを探す",
+    allCategories:"すべてのカテゴリー",
+    all:"すべて",
+    pending:"未実践",
+    favorites:"お気に入り",
+    uncategorized:"未分類",
+    detail:"詳細",
+    edit:"編集",
+    remove:"削除",
+    markApplied:"実践済みにする",
+    markPending:"未実践に戻す",
+    settings:"設定",
+    localNotice:"データはこの端末に保存されます。定期的にバックアップしてください。",
+    export:"バックアップ",
+    import:"復元",
+    saved:"保存しました",
+    updated:"更新しました",
+    deleted:"削除しました",
+    restored:"復元しました",
+    exported:"バックアップを作成しました",
+    empty:"最初の学びを記録してみよう。",
+    noResults:"該当する学びがありません。",
+    deleteConfirm:"この学びを削除しますか？",
+    restoreConfirm:"現在のデータをバックアップの内容で置き換えますか？ 事前にバックアップしてください。",
+    discardConfirm:"編集中の変更を破棄しますか？",
+    invalidBackup:"有効なINSIGHT OSバックアップではありません。",
+    storageError:"保存できませんでした。空き容量や端末の設定を確認してください。",
+    loadError:"保存データを読み込めませんでした。データ保護のため保存を停止しています。",
+    invalidFields:"タイトルと学んだことを入力してください。",
+    invalidUrl:"http:// または https:// で始まるURLを入力してください。",
+    count:n=>`${n}件の学び`
+  },
+  en: {
+    insights:"Insights",
+    applied:"Applied",
+    streak:"Day Streak",
+    today:"What did you learn today?",
+    encourage:"Even a small insight can shape your future.",
+    date:"Date",
+    topic:"What about?",
+    topicPlaceholder:"e.g. Mental models",
+    learning:"What I learned",
+    learningPlaceholder:"Something new, interesting, or worth remembering.",
+    save:"Save Insight",
+    update:"Save Changes",
+    cancel:"Cancel Editing",
+    editing:"Edit Insight",
+    more:"Add More Details",
+    category:"Category",
+    categoryPlaceholder:"e.g. Reading, AI, Psychology",
+    source:"Where did you learn it?",
+    sourcePlaceholder:"Book, article, social media, conversation",
+    url:"URL",
+    reflection:"Why did it stay with you?",
+    reflectionPlaceholder:"Your thoughts and reflections",
+    connection:"How does it connect to previous learning?",
+    connectionPlaceholder:"Related knowledge or experiences",
+    action:"How can you apply it?",
+    actionPlaceholder:"Your next action",
+    library:"Insight Library",
+    searchPlaceholder:"Search your insights",
+    allCategories:"All Categories",
+    all:"All",
+    pending:"Not Applied",
+    favorites:"Favorites",
+    uncategorized:"Uncategorized",
+    detail:"Details",
+    edit:"Edit",
+    remove:"Delete",
+    markApplied:"Mark as Applied",
+    markPending:"Mark as Not Applied",
+    settings:"Settings",
+    localNotice:"Your data stays on this device. Back it up regularly.",
+    export:"Export Backup",
+    import:"Restore Backup",
+    saved:"Insight saved",
+    updated:"Insight updated",
+    deleted:"Insight deleted",
+    restored:"Backup restored",
+    exported:"Backup created",
+    empty:"Capture your first insight.",
+    noResults:"No matching insights.",
+    deleteConfirm:"Delete this insight?",
+    restoreConfirm:"Replace current data with this backup? Export your current data first.",
+    discardConfirm:"Discard unsaved changes?",
+    invalidBackup:"This is not a valid INSIGHT OS backup.",
+    storageError:"Unable to save. Check available storage and device settings.",
+    loadError:"Unable to read saved data. Saving is disabled to protect your data.",
+    invalidFields:"Enter a topic and what you learned.",
+    invalidUrl:"Enter a URL starting with http:// or https://.",
+    count:n=>`${n} ${n===1?"insight":"insights"}`
+  }
+};
+
+const fresh = () => ({
+  schemaVersion:1,
+  lang:"ja",
+  theme:"light",
+  items:[]
+});
+
+const stringFields = [
+  "id","date","title","learning","category",
+  "source","url","reflection","connection","action"
+];
+
+function validDate(value){
+  if(typeof value!=="string") return false;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const d=new Date(value+"T12:00:00");
+  return !Number.isNaN(d.getTime()) &&
+    localDate(d)===value;
+}
+
+function safeUrl(value){
+  if(!value) return "";
+  try{
+    const u=new URL(value);
+    return ["http:","https:"].includes(u.protocol)
+      ? u.href : "";
+  }catch{
+    return "";
+  }
+}
+
+function validState(value){
+  if(!value || typeof value!=="object") return false;
+  if(value.schemaVersion!==1) return false;
+  if(!["ja","en"].includes(value.lang)) return false;
+  if(!["light","dark"].includes(value.theme)) return false;
+  if(!Array.isArray(value.items)) return false;
+
+  const ids=new Set();
+
+  return value.items.every(item=>{
+    if(!item || typeof item!=="object") return false;
+    if(!stringFields.every(k=>typeof item[k]==="string"))
+      return false;
+    if(!item.id || ids.has(item.id)) return false;
+    ids.add(item.id);
+    return validDate(item.date) &&
+      !!item.title.trim() &&
+      !!item.learning.trim() &&
+      (!item.url || !!safeUrl(item.url)) &&
+      typeof item.favorite==="boolean" &&
+      typeof item.applied==="boolean" &&
+      Number.isFinite(item.createdAt) &&
+      Number.isFinite(item.updatedAt);
+  });
+}
+
+let state=fresh();
+let storageBlocked=false;
+let editingId=null;
+let noticeTimer;
+
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw!==null){
+    const parsed=JSON.parse(raw);
+    if(!validState(parsed)) throw new Error("Invalid data");
+    state=parsed;
+  }
+}catch{
+  storageBlocked=true;
+}
+
+const t=key=>words[state.lang][key] ?? key;
+
+function localDate(date=new Date()){
+  const y=date.getFullYear();
+  const m=String(date.getMonth()+1).padStart(2,"0");
+  const d=String(date.getDate()).padStart(2,"0");
+  return `${y}-${m}-${d}`;
+}
+
+function notify(message){
+  clearTimeout(noticeTimer);
+  $("notice").textContent=message;
+  $("notice").hidden=false;
+  noticeTimer=setTimeout(()=>{
+    $("notice").hidden=true;
+  },2800);
+}
+
+function commit(next){
+  if(storageBlocked){
+    notify(t("loadError"));
+    return false;
+  }
+  try{
+    localStorage.setItem(KEY,JSON.stringify(next));
+    state=next;
+    return true;
+  }catch{
+    notify(t("storageError"));
+    return false;
+  }
+}
+
+function normalize(text){
+  return String(text)
+    .normalize("NFKC")
+    .toLocaleLowerCase()
+    .replace(/[\u30a1-\u30f6]/g,
+      c=>String.fromCharCode(c.charCodeAt(0)-96));
+}
+
+function makeId(){
+  if(globalThis.crypto &&
+     typeof crypto.randomUUID==="function"){
+    return crypto.randomUUID();
+  }
+  return Date.now().toString(36)+"-"+
+    Math.random().toString(36).slice(2);
+}
+
+function element(tag,cls,text){
+  const el=document.createElement(tag);
+  if(cls) el.className=cls;
+  if(text!==undefined) el.textContent=text;
+  return el;
+}
+
+function button(text,handler,cls=""){
+  const b=element("button",cls,text);
+  b.type="button";
+  b.addEventListener("click",handler);
+  return b;
+}
+
+function option(value,label){
+  const el=document.createElement("option");
+  el.value=value;
+  el.textContent=label;
+  return el;
+}
+
+function formatDate(value){
+  const d=new Date(value+"T12:00:00");
+  return new Intl.DateTimeFormat(
+    state.lang==="ja"?"ja-JP":"en-US",
+    {year:"numeric",month:"short",day:"numeric"}
+  ).format(d);
+}
+
+function streak(){
+  const dates=new Set(state.items.map(i=>i.date));
+  const date=new Date();
+  date.setHours(12,0,0,0);
+
+  if(!dates.has(localDate(date))){
+    date.setDate(date.getDate()-1);
+  }
+
+  let count=0;
+
+  while(dates.has(localDate(date))){
+    count++;
+    date.setDate(date.getDate()-1);
+  }
+
+  return count;
+}
+
+function renderLanguage(){
+  document.documentElement.lang=state.lang;
+  document.documentElement.dataset.theme=state.theme;
+
+  document.querySelector(
+    'meta[name="theme-color"]'
+  ).content=state.theme==="dark"?"#0c1421":"#f5f7fa";
+
+  document.querySelectorAll("[data-t]").forEach(el=>{
+    el.textContent=t(el.dataset.t);
+  });
+
+  document.querySelectorAll("[data-p]").forEach(el=>{
+    el.placeholder=t(el.dataset.p);
+  });
+
+  $("langBtn").textContent=state.lang==="ja"?"EN":"JP";
+
+  $("themeBtn").textContent=state.lang==="ja"
+    ? state.theme==="light"?"ダーク":"ライト"
+    : state.theme==="light"?"Dark":"Light";
+
+  $("formHeading").textContent=
+    t(editingId?"editing":"today");
+
+  $("saveBtn").textContent=
+    t(editingId?"update":"save");
+
+  $("saveBtn").disabled=storageBlocked;
+  $("importBtn").disabled=storageBlocked;
+}
+
+function renderStats(){
+  $("totalCount").textContent=state.items.length;
+  $("appliedCount").textContent=
+    state.items.filter(i=>i.applied).length;
+  $("streakCount").textContent=streak();
+}
+
+function renderFilters(){
+  const previousCategory=$("categoryFilter").value;
+  const previousStatus=$("statusFilter").value;
+
+  const categories=[...new Set(
+    state.items.map(i=>i.category).filter(Boolean)
+  )].sort((a,b)=>a.localeCompare(b,state.lang));
+
+  $("categories").replaceChildren(
+    ...categories.map(c=>option(c,c))
+  );
+
+  $("categoryFilter").replaceChildren(
+    option("all",t("allCategories")),
+    option("uncategorized",t("uncategorized")),
+    ...categories.map(c=>option("cat:"+c,c))
+  );
+
+  $("statusFilter").replaceChildren(
+    option("all",t("all")),
+    option("pending",t("pending")),
+    option("applied",t("applied")),
+    option("favorites",t("favorites"))
+  );
+
+  if([...$("categoryFilter").options]
+    .some(o=>o.value===previousCategory)){
+    $("categoryFilter").value=previousCategory;
+  }
+
+  if([...$("statusFilter").options]
+    .some(o=>o.value===previousStatus)){
+    $("statusFilter").value=previousStatus;
+  }
+}
+
+function field(parent,key,value,isUrl=false){
+  if(!value) return;
+
+  parent.append(element("p","field-title",t(key)));
+
+  const content=element("div","field-value");
+
+  if(isUrl && safeUrl(value)){
+    const link=element("a","",value);
+    link.href=safeUrl(value);
+    link.target="_blank";
+    link.rel="noopener noreferrer";
+    content.append(link);
+  }else{
+    content.textContent=value;
+  }
+
+  parent.append(content);
+}
+
+function renderEntry(item){
+  const article=element("article","entry");
+  const top=element("div","entry-top");
+  const heading=element("div");
+
+  heading.append(
+    element("div","meta",formatDate(item.date)+
+      " · "+(item.category||t("uncategorized"))),
+    element("h3","entry-title",item.title)
+  );
+
+  const star=button(
+    item.favorite?"★":"☆",
+    ()=>toggleItem(item.id,"favorite"),
+    "star"+(item.favorite?" active":"")
+  );
+
+  star.setAttribute("aria-label",t("favorites"));
+  star.setAttribute("aria-pressed",String(item.favorite));
+
+  top.append(heading,star);
+  article.append(top);
+
+  const preview=element("div","preview",item.learning);
+  article.append(preview);
+
+  const badges=element("div","badges");
+  badges.append(element(
+    "span",
+    "tag"+(item.applied?" done":""),
+    t(item.applied?"applied":"pending")
+  ));
+  article.append(badges);
+
+  const details=element("details");
+  details.append(element("summary","",t("detail")));
+
+  details.addEventListener("toggle",()=>{
+    preview.hidden=details.open;
+  });
+
+  field(details,"learning",item.learning);
+  field(details,"source",item.source);
+  field(details,"url",item.url,true);
+  field(details,"reflection",item.reflection);
+  field(details,"connection",item.connection);
+  field(details,"action",item.action);
+
+  const actions=element("div","entry-actions");
+
+  actions.append(
+    button(
+      t(item.applied?"markPending":"markApplied"),
+      ()=>toggleItem(item.id,"applied")
+    ),
+    button(t("edit"),()=>editItem(item.id)),
+    button(t("remove"),()=>deleteItem(item.id),"danger")
+  );
+
+  details.append(actions);
+  article.append(details);
+
+  return article;
+}
+
+function renderEntries(){
+  const query=normalize($("search").value.trim());
+  const category=$("categoryFilter").value;
+  const status=$("statusFilter").value;
+
+  const items=state.items.filter(item=>{
+    if(category==="uncategorized" && item.category)
+      return false;
+
+    if(category.startsWith("cat:") &&
+       item.category!==category.slice(4))
+      return false;
+
+    if(status==="applied" && !item.applied) return false;
+    if(status==="pending" && item.applied) return false;
+    if(status==="favorites" && !item.favorite) return false;
+
+    const searchable=normalize([
+      item.date,item.title,item.learning,item.category,
+      item.source,item.url,item.reflection,
+      item.connection,item.action
+    ].join(" "));
+
+    return query.split(/\s+/).every(q=>searchable.includes(q));
+  }).sort((a,b)=>
+    b.date.localeCompare(a.date) ||
+    b.createdAt-a.createdAt
+  );
+
+  $("resultCount").textContent=t("count")(items.length);
+
+  $("entries").replaceChildren();
+
+  if(!items.length){
+    $("entries").append(element(
+      "div","empty",
+      t(state.items.length?"noResults":"empty")
+    ));
+    return;
+  }
+
+  const fragment=document.createDocumentFragment();
+  items.forEach(item=>fragment.append(renderEntry(item)));
+  $("entries").append(fragment);
+}
+
+function render(){
+  renderLanguage();
+  renderStats();
+  renderFilters();
+  renderEntries();
+}
+
+function clearForm(){
+  editingId=null;
+  $("recordForm").reset();
+  $("date").value=localDate();
+  $("extraDetails").open=false;
+  $("cancelBtn").hidden=true;
+  renderLanguage();
+}
+
+const formFields=[
+  "date","title","learning","category",
+  "source","url","reflection","connection","action"
+];
+
+function hasDraft(){
+  return formFields
+    .filter(k=>k!=="date")
+    .some(k=>$(k).value.trim());
+}
+
+$("recordForm").addEventListener("submit",event=>{
+  event.preventDefault();
+
+  const values=Object.fromEntries(
+    formFields.map(k=>[k,$(k).value.trim()])
+  );
+
+  if(!values.title || !values.learning ||
+     !validDate(values.date)){
+    notify(t("invalidFields"));
+    return;
+  }
+
+  if(values.url && !safeUrl(values.url)){
+    notify(t("invalidUrl"));
+    return;
+  }
+
+  const old=state.items.find(i=>i.id===editingId);
+  const now=Date.now();
+
+  const item={
+    ...values,
+    id:old?old.id:makeId(),
+    favorite:old?old.favorite:false,
+    applied:old?old.applied:false,
+    createdAt:old?old.createdAt:now,
+    updatedAt:now
+  };
+
+  const items=old
+    ? state.items.map(i=>i.id===old.id?item:i)
+    : [...state.items,item];
+
+  if(!commit({...state,items})) return;
+
+  clearForm();
+  render();
+  notify(t(old?"updated":"saved"));
+});
+
+function editItem(id){
+  if(hasDraft() && editingId!==id &&
+    !confirm(t("discardConfirm"))) return;
+
+  const item=state.items.find(i=>i.id===id);
+  if(!item) return;
+
+  editingId=id;
+
+  formFields.forEach(k=>$(k).value=item[k]||"");
+
+  $("extraDetails").open=[
+    "category","source","url","reflection",
+    "connection","action"
+  ].some(k=>!!item[k]);
+
+  $("cancelBtn").hidden=false;
+  renderLanguage();
+
+  $("recordCard").scrollIntoView({
+    behavior:"smooth",block:"start"
+  });
+}
+
+function toggleItem(id,key){
+  const items=state.items.map(item=>
+    item.id===id
+      ? {...item,[key]:!item[key],updatedAt:Date.now()}
+      : item
+  );
+  if(commit({...state,items})) render();
+}
+
+function deleteItem(id){
+  if(!confirm(t("deleteConfirm"))) return;
+
+  const items=state.items.filter(i=>i.id!==id);
+
+  if(commit({...state,items})){
+    if(editingId===id) clearForm();
+    render();
+    notify(t("deleted"));
+  }
+}
+
+$("cancelBtn").addEventListener("click",()=>{
+  if(confirm(t("discardConfirm"))) clearForm();
+});
+
+$("langBtn").addEventListener("click",()=>{
+  const lang=state.lang==="ja"?"en":"ja";
+  if(commit({...state,lang})) render();
+});
+
+$("themeBtn").addEventListener("click",()=>{
+  const theme=state.theme==="light"?"dark":"light";
+  if(commit({...state,theme})) render();
+});
+
+$("search").addEventListener("input",renderEntries);
+$("categoryFilter").addEventListener("change",renderEntries);
+$("statusFilter").addEventListener("change",renderEntries);
+
+$("exportBtn").addEventListener("click",()=>{
+  if(storageBlocked){
+    notify(t("loadError"));
+    return;
+  }
+
+  const now=new Date();
+
+  const time=[
+    now.getHours(),
+    now.getMinutes(),
+    now.getSeconds()
+  ].map(v=>String(v).padStart(2,"0")).join("");
+
+  const backup={
+    ...state,
+    app:"INSIGHT OS",
+    exportedAt:now.toISOString()
+  };
+
+  const blob=new Blob(
+    [JSON.stringify(backup,null,2)],
+    {type:"application/json"}
+  );
+
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+
+  link.href=url;
+  link.download=
+    `insight-os-backup-${localDate(now)}-${time}.json`;
+
+  document.body.append(link);
+  link.click();
+  link.remove();
+
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+
+  notify(t("exported"));
+});
+
+$("importBtn").addEventListener("click",()=>{
+  $("fileInput").click();
+});
+
+$("fileInput").addEventListener("change",async event=>{
+  const file=event.target.files[0];
+  event.target.value="";
+  if(!file) return;
+
+  let backup;
+
+  try{
+    backup=JSON.parse(await file.text());
+
+    if(!validState(backup) ||
+      backup.app!=="INSIGHT OS"){
+      throw new Error("Invalid backup");
+    }
+  }catch{
+    notify(t("invalidBackup"));
+    return;
+  }
+
+  if(!confirm(t("restoreConfirm"))) return;
+
+  if(hasDraft() && !confirm(t("discardConfirm"))) return;
+
+  const next={
+    schemaVersion:1,
+    lang:backup.lang,
+    theme:backup.theme,
+    items:backup.items
+  };
+
+  if(commit(next)){
+    clearForm();
+    render();
+    notify(t("restored"));
+  }
+});
+
+document.addEventListener("visibilitychange",()=>{
+  if(document.visibilityState==="visible"){
+    renderStats();
+  }
+});
+
+clearForm();
+render();
+
+if(storageBlocked){
+  notify(t("loadError"));
+}
+</script>
+</body>
+</html>
